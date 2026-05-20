@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  # Production build - serves the optimized single-page app via Nginx
+  mp4-meta-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    container_name: mp4-meta-prod
+    restart: unless-stopped
+    labels:
+      description: "MP4 MetaMaster Pro - Production build served via Nginx"
+      version: "4.0"
+
+  # Development server - hot reload with Vite
+  mp4-meta-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "5173:5173"
+    container_name: mp4-meta-dev
+    volumes:
+      - ./src:/app/src
+      - ./index.html:/app/index.html
+    environment:
+      - NODE_ENV=development
+    labels:
+      description: "MP4 MetaMaster Pro - Development server with hot reload"
+      version: "4.0"
